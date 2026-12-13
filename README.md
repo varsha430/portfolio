@@ -4,7 +4,7 @@ The site is a static multi-page portfolio. The dependency-free Node.js generator
 
 ## Preview
 
-From the repository root:
+From the repository root: 
 
 ```sh
 node site/build.mjs
