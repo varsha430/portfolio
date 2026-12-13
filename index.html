@@ -1,619 +1,101 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-appearance="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Varsha R A - Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        .gradient-bg {
-            background: linear-gradient(135deg, #000000 0%, #764ba2 100%);
-        }
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-        }
-        .typing-animation {
-            border-right: 2px solid #070707;
-            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
-        }
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: #667eea; }
-        }
-        .animate-fade-in-up {
-            animation: fadeInUp 1s cubic-bezier(.23,1,.32,1) forwards;
-        }
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .profile-image {
-            width: 200px;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid white;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100E19">
+<title>Varsha R A | Software Development &amp; Cybersecurity</title>
+<meta name="description" content="MCA Cybersecurity graduate with hands-on experience in software supply chain security, vulnerability assessment, and open-source compliance. My academic work spans full stack development, information retrieval, and machine learning.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Varsha R A | Software Development &amp; Cybersecurity">
+<meta property="og:description" content="MCA Cybersecurity graduate with hands-on experience in software supply chain security, vulnerability assessment, and open-source compliance. My academic work spans full stack development, information retrieval, and machine learning.">
+<meta property="og:url" content="https://varsha430.github.io/portfolio/">
+<meta property="og:image" content="https://varsha430.github.io/portfolio/assets/Varsha.webp">
+<meta property="og:image:alt" content="Professional portrait of Varsha R A">
+<link rel="canonical" href="https://varsha430.github.io/portfolio/">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<script>
+  try {
+    const choice = localStorage.getItem('varsha-appearance');
+    if (choice === 'light') {
+      document.documentElement.dataset.appearance = 'light';
+      document.querySelector('meta[name="theme-color"]').content = '#F8F6FC';
+    }
+  } catch {}
+</script>
+<link rel="stylesheet" href="./styles.css">
+<script src="./portfolio.js" defer></script>
 </head>
-<body class="bg-gray-50">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center py-4">
-                <div class="text-2xl font-bold text-gray-800">Varsha R A</div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="text-gray-600 hover:text-purple-600 transition duration-300">Home</a>
-                    <a href="#about" class="text-gray-600 hover:text-purple-600 transition duration-300">About</a>
-                    <a href="#skills" class="text-gray-600 hover:text-purple-600 transition duration-300">Skills</a>
-                    <a href="#projects" class="text-gray-600 hover:text-purple-600 transition duration-300">Projects</a>
-                    <a href="#education" class="text-gray-600 hover:text-purple-600 transition duration-300">Education</a>
-                    <a href="#contact" class="text-gray-600 hover:text-purple-600 transition duration-300">Contact</a>
-                </div>
-                <button id="mobile-menu-btn" class="md:hidden text-gray-600">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="progress" aria-hidden="true"></div>
+  <div class="shell header-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4l6 16 7-16h5m-5 11h5m-2.5-2.5v5"/></svg></span><span>Varsha R A</span></a>
+    <nav class="desktop-nav" aria-label="Primary navigation"><a href="./" aria-current="page">Home</a><a href="./work/">Work</a><a href="./experience/">Experience</a><a href="./about/">About</a><a href="./certifications/">Certifications</a><a href="./resume/">Resume</a><a href="./contact/">Contact</a></nav>
+    <div class="header-controls">
+      <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="./" aria-current="page">Home</a><a href="./work/">Work</a><a href="./experience/">Experience</a><a href="./about/">About</a><a href="./certifications/">Certifications</a><a href="./resume/">Resume</a><a href="./contact/">Contact</a></nav></details>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden>
+        <svg class="sun-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+        <svg class="moon-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.3A9 9 0 1 1 10.7 3.1a7 7 0 0 0 10.2 10.2Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="hero">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow intro"><span class="status-dot" aria-hidden="true"></span>MCA Cybersecurity Graduate</p>
+          <h1 class="intro">Varsha <em>R A</em></h1>
+          <p class="headline intro">Building intelligent applications with security at the core.</p>
+          <ul class="roles intro"><li>Full Stack Developer</li><li>Cybersecurity Analyst</li><li>Security Operations Analyst</li></ul>
+          <p class="hero-summary intro">MCA Cybersecurity graduate with hands-on experience in software supply chain security, vulnerability assessment, and open-source compliance. My academic work spans full stack development, information retrieval, and machine learning.</p>
+          <div class="actions intro"><a class="button primary magnetic" href="./work/">Explore my work <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="button magnetic" href="./resume/">View resume <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+          <div class="hero-meta intro"><span>Bengaluru, India</span><a class="text-link" href="https://www.linkedin.com/in/varsha-r-a-14a7a72a1/">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/varsha430">GitHub <span aria-hidden="true">↗</span></a></div>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
-            <div class="px-4 py-2 space-y-2">
-                <a href="#home" class="block py-2 text-gray-600 hover:text-purple-600">Home</a>
-                <a href="#about" class="block py-2 text-gray-600 hover:text-purple-600">About</a>
-                <a href="#skills" class="block py-2 text-gray-600 hover:text-purple-600">Skills</a>
-                <a href="#projects" class="block py-2 text-gray-600 hover:text-purple-600">Projects</a>
-                <a href="#education" class="block py-2 text-gray-600 hover:text-purple-600">Education</a>
-                <a href="#contact" class="block py-2 text-gray-600 hover:text-purple-600">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="gradient-bg min-h-screen flex items-center justify-center relative overflow-hidden">
-        <div class="absolute inset-0 bg-black opacity-10"></div>
-        <div class="relative z-10 text-center text-white px-4">
-            <div class="mb-8">
-                <!-- Static image path -->
-                <img src="Varsha_Img.JPG" alt="Profile Picture" class="profile-image mx-auto transition-transform hover:scale-105">
-            </div>
-            <h1 class="text-5xl md:text-7xl font-bold mb-4">Varsha R A</h1>
-            <div class="text-xl md:text-2xl mb-8 h-8">
-                <span id="typing-text" class="typing-animation"></span>
-            </div>
-            <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto opacity-90">
-                Passionate MCA Cybersecurity Student seeking to apply academic knowledge to real-world projects and enhance professional skills in a dynamic tech environment.
-            </p>
-            <div class="space-x-4">
-                <a href="#contact" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300 inline-block">Get In Touch</a>
-                <a href="#projects" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition duration-300 inline-block">View My Work</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-purple-50 fade-in-on-scroll">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">About Me</h2>
-                <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">MCA Cybersecurity Student | Aspiring Developer | AI Enthusiast | Network Security</h3>
-                    <p class="text-gray-600 mb-6 leading-relaxed">
-                        I am a passionate and detail-oriented MCA student with strong foundations in programming, database management, software development, and network security. I'm actively seeking internship opportunities to apply my academic knowledge to real-world projects and enhance my professional skills in a dynamic tech environment.
-                    </p>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-gray-50 p-4 rounded-lg">
-                            <h4 class="font-semibold text-gray-800 mb-2">Current CGPA</h4>
-                            <p class="text-purple-600 font-bold">7.29</p>
-                        </div>
-                        <div class="bg-gray-50 p-4 rounded-lg">
-                            <h4 class="font-semibold text-gray-800 mb-2">Specialization</h4>
-                            <p class="text-purple-600 font-bold">Cybersecurity</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-gray-50 p-8 rounded-lg">
-                    <h4 class="text-xl font-semibold text-gray-800 mb-6">Languages Known</h4>
-                    <div class="space-y-3">
-                        <div class="flex items-center">
-                            <i class="fas fa-check-circle text-purple-600 mr-3"></i>
-                            <span class="text-gray-700">English</span>
-                        </div>
-                        <div class="flex items-center">
-                            <i class="fas fa-check-circle text-purple-600 mr-3"></i>
-                            <span class="text-gray-700">Kannada</span>
-                        </div>
-                        <div class="flex items-center">
-                            <i class="fas fa-check-circle text-purple-600 mr-3"></i>
-                            <span class="text-gray-700">Tulu</span>
-                        </div>
-                        <div class="flex items-center">
-                            <i class="fas fa-check-circle text-purple-600 mr-3"></i>
-                            <span class="text-gray-700">Hindi</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-purple-100 fade-in-on-scroll">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Skills</h2>
-                <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Programming Languages -->
-                <div class="bg-white p-6 rounded-lg shadow-md card-hover">
-                    <div class="text-center mb-4">
-                        <i class="fas fa-code text-4xl text-purple-600 mb-4"></i>
-                        <h3 class="text-xl font-semibold text-gray-800">Programming Languages</h3>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">C</span>
-                            <span class="text-purple-600">●●●●●</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">C++</span>
-                            <span class="text-purple-600">●●●●●</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">Java</span>
-                            <span class="text-purple-600">●●●●○</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Web Technologies -->
-                <div class="bg-white p-6 rounded-lg shadow-md card-hover">
-                    <div class="text-center mb-4">
-                        <i class="fas fa-globe text-4xl text-purple-600 mb-4"></i>
-                        <h3 class="text-xl font-semibold text-gray-800">Web Technologies</h3>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">HTML5</span>
-                            <span class="text-purple-600">●●●●●</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">CSS</span>
-                            <span class="text-purple-600">●●●●●</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">JavaScript</span>
-                            <span class="text-purple-600">●●●●○</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">React</span>
-                            <span class="text-purple-600">●●●○○</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Databases -->
-                <div class="bg-white p-6 rounded-lg shadow-md card-hover">
-                    <div class="text-center mb-4">
-                        <i class="fas fa-database text-4xl text-purple-600 mb-4"></i>
-                        <h3 class="text-xl font-semibold text-gray-800">Databases</h3>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">MySQL</span>
-                            <span class="text-purple-600">●●●●○</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">MongoDB</span>
-                            <span class="text-purple-600">●●●○○</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Tools & Platforms -->
-                <div class="bg-white p-6 rounded-lg shadow-md card-hover">
-                    <div class="text-center mb-4">
-                        <i class="fas fa-tools text-4xl text-purple-600 mb-4"></i>
-                        <h3 class="text-xl font-semibold text-gray-800">Tools & Platforms</h3>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">VS Code</span>
-                            <span class="text-purple-600">●●●●●</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">Git</span>
-                            <span class="text-purple-600">●●●●○</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">Windows</span>
-                            <span class="text-purple-600">●●●●●</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">Linux</span>
-                            <span class="text-purple-600">●●●○○</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Libraries & Frameworks -->
-                <div class="bg-white p-6 rounded-lg shadow-md card-hover">
-                    <div class="text-center mb-4">
-                        <i class="fas fa-book text-4xl text-purple-600 mb-4"></i>
-                        <h3 class="text-xl font-semibold text-gray-800">Libraries & Frameworks</h3>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">OpenCV</span>
-                            <span class="text-purple-600">●●●○○</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">Pandas</span>
-                            <span class="text-purple-600">●●●●○</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">NumPy</span>
-                            <span class="text-purple-600">●●●●○</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-gray-700">Google Colab</span>
-                            <span class="text-purple-600">●●●●○</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-purple-50 fade-in-on-scroll">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Projects</h2>
-                <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden card-hover">
-                    <div class="p-6">
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-search text-2xl text-purple-600 mr-3"></i>
-                            <h3 class="text-xl font-semibold text-gray-800">Autocomplete Feature</h3>
-                        </div>
-                        <p class="text-gray-600 mb-4">
-                            Co-developed an autocomplete feature for a document management system using a dictionary-based approach (Trie data structure), enabling real-time suggestions that reduced user typing effort by 40% and improved system efficiency in a team of 3 members.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Data Structures</span>
-                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Trie</span>
-                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Team Work</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden card-hover">
-                    <div class="p-6">
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-chart-line text-2xl text-purple-600 mr-3"></i>
-                            <h3 class="text-xl font-semibold text-gray-800">Fetal Growth Prediction Model</h3>
-                        </div>
-                        <p class="text-gray-600 mb-4">
-                            Developed a predictive model comparing logistic regression with Random Forest/XGBoost to identify fetal growth abnormalities (SGA/LGA) using maternal health data, achieving an AUC-ROC of 0.75 and interpreting key features via SHAP analysis.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Machine Learning</span>
-                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Python</span>
-                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Healthcare</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden card-hover">
-                    <div class="p-6">
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-medkit text-2xl text-purple-600 mr-3"></i>
-                            <h3 class="text-xl font-semibold text-gray-800">MedOne Web Application</h3>
-                        </div>
-                        <p class="text-gray-600 mb-4">
-                            Developed a web application using HTML, CSS, and JavaScript as part of the final semester project. Designed and implemented an intuitive, responsive UI to improve accessibility of healthcare information.
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Web Development</span>
-                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">JavaScript</span>
-                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Healthcare</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="py-20 bg-purple-100 fade-in-on-scroll">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Education</h2>
-                <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
-            </div>
-            <div class="max-w-4xl mx-auto">
-                <!-- MCA -->
-                <div class="bg-white p-6 rounded-lg shadow-md mb-6 card-hover">
-                    <div class="flex items-start">
-                        <div class="bg-purple-600 text-white rounded-full p-3 mr-4">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Master of Computer Applications</h3>
-                            <p class="text-purple-600 font-medium mb-2">Chanakya University, Bengaluru</p>
-                            <p class="text-gray-600 mb-2">2024 - 2026 | Current CGPA: 7.29 (1st sem)</p>
-                            <p class="text-gray-700">Specialization in Cybersecurity</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- BCA -->
-                <div class="bg-white p-6 rounded-lg shadow-md mb-6 card-hover">
-                    <div class="flex items-start">
-                        <div class="bg-purple-600 text-white rounded-full p-3 mr-4">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Bachelor of Computer Applications</h3>
-                            <p class="text-purple-600 font-medium mb-2">Srinivas University, Mangalore</p>
-                            <p class="text-gray-600 mb-2">2021 - 2024 | CGPA: 8.02</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- PUC -->
-                <div class="bg-white p-6 rounded-lg shadow-md mb-6 card-hover">
-                    <div class="flex items-start">
-                        <div class="bg-purple-600 text-white rounded-full p-3 mr-4">
-                            <i class="fas fa-school"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold text-gray-800 mb-2">PUC (PCMB)</h3>
-                            <p class="text-purple-600 font-medium mb-2">Nehru Memorial Pre-University College, Sullia D.K</p>
-                            <p class="text-gray-600 mb-2">2019 - 2021 | Percentage: 73.5%</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- SSLC -->
-                <div class="bg-white p-6 rounded-lg shadow-md card-hover">
-                    <div class="flex items-start">
-                        <div class="bg-purple-600 text-white rounded-full p-3 mr-4">
-                            <i class="fas fa-school"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h3 class="text-xl font-semibold text-gray-800 mb-2">SSLC</h3>
-                            <p class="text-purple-600 font-medium mb-2">St Joseph English Medium School, Sullia D.K</p>
-                            <p class="text-gray-600 mb-2">2019 | Percentage: 81.73%</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certificates Section -->
-    <section class="py-20 bg-purple-50 fade-in-on-scroll">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Certifications</h2>
-                <div class="w-24 h-1 bg-purple-600 mx-auto"></div>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-gray-50 p-6 rounded-lg shadow-md card-hover">
-                    <i class="fas fa-certificate text-3xl text-purple-600 mb-4"></i>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Internship Completion</h3>
-                    <p class="text-gray-600 text-sm">Foundational computing concepts, office productivity tools, and front-end development using React JS, demonstrating strong logical thinking and analytical skills.</p>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-lg shadow-md card-hover">
-                    <i class="fas fa-trophy text-3xl text-purple-600 mb-4"></i>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-3">GradRight Hackathon</h3>
-                    <p class="text-gray-600 text-sm">Competitive hackathon organized by GradRight, collaborating with top computer science students to solve real-world tech challenges and enhance problem-solving skills.</p>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-lg shadow-md card-hover">
-                    <i class="fas fa-code text-3xl text-purple-600 mb-4"></i>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Medical Web Application</h3>
-                    <p class="text-gray-600 text-sm">Developed certified medical assistance web application using HTML5, CSS3, and JavaScript, earning departmental certification for innovation in health-tech solutions.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 gradient-bg relative">
-        <div class="absolute inset-0 bg-black opacity-10"></div>
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-white mb-4">Get In Touch</h2>
-                <div class="w-24 h-1 bg-white mx-auto"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="text-white">
-                    <h3 class="text-2xl font-semibold mb-6">Let's Connect!</h3>
-                    <p class="text-lg mb-8 opacity-90">
-                        I'm always open to discussing new opportunities, collaborating on projects, or simply having a conversation about technology and innovation. Feel free to reach out!
-                    </p>
-                    <div class="space-y-4">
-                        <div class="flex items-center">
-                            <i class="fas fa-envelope text-2xl mr-4"></i>
-                            <a href="mailto:varshara89@gmail.com" class="hover:text-gray-200 transition duration-300">varshara89@gmail.com</a>
-                        </div>
-                        <div class="flex items-center">
-                            <i class="fas fa-phone text-2xl mr-4"></i>
-                            <a href="tel:+918106706669" class="hover:text-gray-200 transition duration-300">+91 8106706669</a>
-                        </div>
-                        <div class="flex items-center">
-                            <i class="fab fa-linkedin text-2xl mr-4"></i>
-                            <a href="https://www.linkedin.com/in/varsha-r-a-14a7a72a1/" target="_blank" class="hover:text-gray-200 transition duration-300">LinkedIn Profile</a>
-                        </div>
-                        <div class="flex items-center">
-                            <i class="fab fa-github text-2xl mr-4"></i>
-                            <a href="https://github.com/varsha430" target="_blank" class="hover:text-gray-200 transition duration-300">GitHub Profile</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-8">
-                    <form class="space-y-6">
-                        <div>
-                            <label for="name" class="block text-white font-medium mb-2">Name</label>
-                            <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:border-white transition duration-300" placeholder="Your Name">
-                        </div>
-                        <div>
-                            <label for="email" class="block text-white font-medium mb-2">Email</label>
-                            <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:border-white transition duration-300" placeholder="your.email@example.com">
-                        </div>
-                        <div>
-                            <label for="message" class="block text-white font-medium mb-2">Message</label>
-                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:border-white transition duration-300" placeholder="Your message..."></textarea>
-                        </div>
-                        <button type="submit" class="w-full bg-white text-purple-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
-                            Send Message
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <p class="text-gray-400 mb-4">&copy; 2025 Varsha R A. All rights reserved.</p>
-                <div class="flex justify-center space-x-6">
-                    <a href="https://www.linkedin.com/in/varsha-r-a-14a7a72a1/" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
-                        <i class="fab fa-linkedin text-2xl"></i>
-                    </a>
-                    <a href="https://github.com/varsha430" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
-                        <i class="fab fa-github text-2xl"></i>
-                    </a>
-                    <a href="mailto:varshara89@gmail.com" class="text-gray-400 hover:text-white transition duration-300">
-                        <i class="fas fa-envelope text-2xl"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Typing animation
-        const titles = [
-            "MCA Cybersecurity Student",
-            "Aspiring Developer", 
-            "AI Enthusiast",
-            "Network Security Specialist"
-        ];
-        let titleIndex = 0;
-        let charIndex = 0;
-        const typingElement = document.getElementById('typing-text');
-
-        function typeTitle() {
-            if (charIndex < titles[titleIndex].length) {
-                typingElement.textContent += titles[titleIndex].charAt(charIndex);
-                charIndex++;
-                setTimeout(typeTitle, 100);
-            } else {
-                setTimeout(eraseTitle, 2000);
-            }
-        }
-
-        function eraseTitle() {
-            if (charIndex > 0) {
-                typingElement.textContent = titles[titleIndex].substring(0, charIndex - 1);
-                charIndex--;
-                setTimeout(eraseTitle, 50);
-            } else {
-                titleIndex = (titleIndex + 1) % titles.length;
-                setTimeout(typeTitle, 500);
-            }
-        }
-
-        typeTitle();
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // Contact form submission
-        document.querySelector('form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
-            if (name && email && message) {
-                const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
-                const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-                const mailtoLink = `mailto:varshara89@gmail.com?subject=${subject}&body=${body}`;
-                window.location.href = mailtoLink;
-                this.reset();
-                alert('Thank you for your message! Your default email client should open with the message pre-filled.');
-            } else {
-                alert('Please fill in all fields.');
-            }
-        });
-
-        // Intersection Observer for fade-in animations
-        const fadeElements = document.querySelectorAll('.fade-in-on-scroll');
-        const fadeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-fade-in-up');
-                }
-            });
-        }, { threshold: 0.1 });
-        fadeElements.forEach(el => {
-            fadeObserver.observe(el);
-        });
-
-          // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('nav');
-            if (window.scrollY > 50) {
-                navbar.classList.add('bg-white');
-                navbar.classList.remove('bg-white/90');
-            } else {
-                navbar.classList.add('bg-white/90');
-                navbar.classList.remove('bg-white');
-            }
-        });
-    </script>
+        <figure class="portrait intro"><img src="./assets/Varsha.webp" srcset="./assets/Varsha-small.webp 420w, ./assets/Varsha.webp 760w" sizes="(max-width: 680px) 215px, (max-width: 1020px) 34vw, 352px" width="760" height="1013" alt="Varsha R A in a dark blazer and white shirt" fetchpriority="high"></figure>
+      </div>
+    </div>
+    <div class="shell">
+      <dl class="stats stagger" aria-label="Career highlights"><div class="reveal"><dt>Final-semester MCA SGPA</dt><dd>9.00</dd></div><div class="reveal"><dt>Professional internship</dt><dd>1</dd></div><div class="reveal"><dt>Academic projects</dt><dd>4</dd></div><div class="reveal"><dt>Graduated</dt><dd>2026</dd></div></dl>
+      <section class="section"><div class="section-header reveal"><h2>Selected work</h2><a class="text-link" href="./work/">View all projects <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="project-grid stagger"><article class="project reveal">
+    <figure class="diagram diagram-clinic">
+    <svg viewBox="0 0 600 220" role="img" aria-label="A clinic dashboard with panels for appointments, tokens, billing, and prescriptions."><rect class="diagram-panel" x="94" y="21" width="412" height="178" rx="13"/><path class="guide" d="M94 55h412M208 55v144"/>
+      <text x="115" y="45" class="diagram-label">MedOne</text><path class="motif" d="M118 82h31m-31 13h41m-41 13h26"/>
+      <rect class="node" x="224" y="69" width="128" height="50" rx="7"/><text x="236" y="99">Appointments</text><rect class="node" x="361" y="69" width="128" height="50" rx="7"/><text x="373" y="99">Digital tokens</text><rect class="node" x="224" y="128" width="128" height="50" rx="7"/><text x="236" y="158">Billing</text><rect class="node" x="361" y="128" width="128" height="50" rx="7"/><text x="373" y="158">Prescriptions</text></svg>
+    <figcaption>Conceptual product preview</figcaption>
+  </figure>
+    <div class="project-copy">
+      <p class="eyebrow">Full stack · Healthcare</p><h3><a href="./work/medone/">MedOne – Medical Web Application</a></h3>
+      <p>A responsive clinic management application for appointments, billing, digital tokens, and electronic prescriptions.</p><ul class="tags"><li>React JS</li><li>JavaScript</li><li>HTML</li></ul>
+      <a class="text-link" href="./work/medone/" aria-label="Read the case study for MedOne – Medical Web Application">Read case study <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </div></article><article class="project reveal">
+    <figure class="diagram diagram-rag">
+    <svg viewBox="0 0 600 220" role="img" aria-label="University documents are preprocessed, indexed in FAISS, and retrieved as context for a language model."><path class="connector" d="M190 108h43m-7-5 7 5-7 5m144-5h38m-7-5 7 5-7 5"/>
+      <rect class="diagram-panel" x="52" y="70" width="138" height="76" rx="11"/><path class="motif" d="M86 85h21v24H86zm5 8h11m-11 7h11"/>
+      <text x="121" y="128" text-anchor="middle">University docs</text>
+      <rect class="node" x="234" y="64" width="136" height="88" rx="11"/><path class="motif" d="M282 102h39m-34-9 9 9-9 9m25-18-9 9 9 9"/><text x="302" y="132" text-anchor="middle">FAISS retrieval</text>
+      <rect class="diagram-panel" x="410" y="70" width="138" height="76" rx="11"/><path class="motif" d="M466 87h31v17h-20l-7 5v-5h-4z"/><text x="479" y="128" text-anchor="middle">Contextual answer</text></svg>
+    <figcaption>Conceptual workflow</figcaption>
+  </figure>
+    <div class="project-copy">
+      <p class="eyebrow">Applied AI · Information retrieval</p><h3><a href="./work/university-rag-chatbot/">AI-Powered University RAG Chatbot</a></h3>
+      <p>A retrieval-augmented chatbot that uses university documents to answer questions in context.</p><ul class="tags"><li>Python</li><li>FAISS</li><li>Llama-3.2-1B</li></ul>
+      <a class="text-link" href="./work/university-rag-chatbot/" aria-label="Read the case study for AI-Powered University RAG Chatbot">Read case study <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </div></article></div></section>
+      <section class="section"><div class="section-header reveal"><h2>Featured experience</h2></div><ol class="timeline"><li class="timeline-entry reveal">
+    <p class="eyebrow"><time datetime="2026-02">February 2026</time> – <time datetime="2026-05">May 2026</time></p>
+    <article class="timeline-card panel"><div><h3>Cybersecurity Analyst Intern</h3><p class="employer">Alstom Transport India Ltd.</p><p>Assessed software supply chain risk through vulnerability analysis, open-source compliance, and container security.</p><ul class="tags"><li>SBOM</li><li>SCA</li><li>Black Duck</li><li>Syft</li><li>Docker</li></ul></div>
+    <a class="text-link" href="./experience/">View internship <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
+  </li></ol></section>
+      <section class="contact-band reveal"><div><h2>Let’s connect.</h2><p>For opportunities in software development, cybersecurity, and security operations.</p></div>
+    <a class="button primary magnetic" href="./contact/">Get in touch <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></section>
+    </div>
+</main>
+<footer class="shell footer"><a href="./" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4l6 16 7-16h5m-5 11h5m-2.5-2.5v5"/></svg></span>Varsha R A</a>
+  <div class="footer-links"><a class="text-link" href="./resume/">Resume <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="./contact/">Contact <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+</footer>
 </body>
 </html>
