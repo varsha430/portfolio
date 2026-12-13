@@ -17,7 +17,7 @@ Use a fresh preview directory if an older setup uses a symlink named `portfolio`
 
 ## GitHub Pages
 
-Generate a fresh export with `node site/build.mjs /absolute/path/to/export`. Review that staging directory before publishing. The source PDF and photo are local inputs and excluded by `.gitignore`. The public PDF keeps the resume content and professional profiles with phone and email omitted.
+Generate a fresh export with `node site/build.mjs /absolute/path/to/export`. Review that staging directory before publishing. The root resume PDF and source photo are excluded by `.gitignore`. The site publishes the supplied PDF unchanged from `resume/Varsha_R_A_Resume.pdf`. This copy includes the contact details printed in the original. The build copies the file as-is when exporting the site.
 
 After Varsha approves publishing, use the generated directory as the Pages artifact or publish its contents to the root of the designated Pages branch. Keep `.nojekyll`. GitHub Pages will serve each directory's `index.html` directly. All page and asset links use relative paths. The canonical and Open Graph URLs point to Varsha's existing GitHub Pages project URL.
 

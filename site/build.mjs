@@ -6,6 +6,7 @@ import { profile, projects } from './content.mjs';
 const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const output = process.argv[2] ? resolve(process.argv[2]) : root;
 const canonical = 'https://varsha430.github.io/portfolio/';
+const resumeFilename = 'Varsha_R_A_Resume.pdf';
 const nav = [['Home', ''], ['Work', 'work/'], ['Experience', 'experience/'], ['About', 'about/'], ['Certifications', 'certifications/'], ['Resume', 'resume/'], ['Contact', 'contact/']];
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const list = (items, className = '') => `<ul class="${className}">${items.map(item => `<li>${escape(item)}</li>`).join('')}</ul>`;
@@ -239,10 +240,10 @@ const pages = [
   {
     route: 'resume/', title: 'Resume', description: 'View or download the public resume of Varsha R A, an MCA Cybersecurity graduate.',
     content: prefix => `<div class="shell page">${pageIntro('Resume', 'Varsha R A', 'MCA Cybersecurity graduate · Full Stack Developer · Cybersecurity Analyst · Security Operations Analyst')}
-      <div class="actions resume-actions">${link('Open PDF', 'Varsha_R_A_Public_Resume.pdf', 'button magnetic', external)}
-      <a class="button primary magnetic" href="Varsha_R_A_Public_Resume.pdf" download>Download PDF <span aria-hidden="true">↓</span></a></div>
+      <div class="actions resume-actions">${link('Open PDF', resumeFilename, 'button magnetic', external)}
+      <a class="button primary magnetic" href="${resumeFilename}" download>Download PDF <span aria-hidden="true">↓</span></a></div>
       <section class="section resume-section"><h2>Resume preview</h2>
-      <object class="resume-preview" data="Varsha_R_A_Public_Resume.pdf" type="application/pdf" aria-label="Varsha R A resume PDF"><p>${link('Read the resume PDF', 'Varsha_R_A_Public_Resume.pdf')}</p></object>
+      <object class="resume-preview" data="${resumeFilename}" type="application/pdf" aria-label="Varsha R A resume PDF"><p>${link('Read the resume PDF', resumeFilename)}</p></object>
       <p class="diagram-note">For an HTML overview, see the ${link('experience', prefix + 'experience/', 'inline-link', '')} and ${link('education and skills', prefix + 'about/', 'inline-link', '')} pages.</p></section></div>`
   },
   {
@@ -259,7 +260,7 @@ for (const page of pages) {
 }
 await writeFile(resolve(output, '.nojekyll'), '');
 if (output !== root) {
-  const assets = ['styles.css', 'portfolio.js', 'assets/favicon.svg', 'assets/Varsha.webp', 'assets/Varsha-small.webp', 'resume/Varsha_R_A_Public_Resume.pdf'];
+  const assets = ['styles.css', 'portfolio.js', 'assets/favicon.svg', 'assets/Varsha.webp', 'assets/Varsha-small.webp', `resume/${resumeFilename}`];
   for (const path of assets) {
     const destination = resolve(output, path);
     await mkdir(dirname(destination), { recursive: true });
